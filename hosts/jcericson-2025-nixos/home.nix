@@ -10,5 +10,5 @@
 
   programs.alacritty.settings.font.size = 16;
 
-  home.stateVersion = "20.09";
+  home.stateVersion = "26.05";
 }
