@@ -13,15 +13,15 @@
     ./niri
   ];
 
-  # Enable screensharing
+  # Enable screensharing. Don't set `config.common` here: it becomes
+  # `~/.config/xdg-desktop-portal/portals.conf`, which shadows the
+  # `niri-portals.conf` that niri ships (preferring the gnome portal, which is
+  # what implements ScreenCast on niri).
   xdg.portal = {
     enable = true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
     ];
-    config = {
-      common.default = [ "*" ];
-    };
   };
 
   xdg.configFile."sirula/config.toml".source = (pkgs.formats.toml { }).generate "sirula-config" {
