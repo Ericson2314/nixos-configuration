@@ -61,6 +61,23 @@ in
     niri-module
   ];
 
+  # `niri.service` comes from the niri package, so tweak it with a drop-in
+  # rather than redefining it. With the default `OOMPolicy=stop`, the OOM killer
+  # taking out any one process in the unit (e.g. Xwayland) makes systemd stop
+  # the whole session. Also make niri a less attractive OOM victim than the
+  # builds and apps under it (which get 200). The user manager runs at 100 and
+  # can't go below that without privileges, so 100 is as low as we can go.
+  #
+  # Home manager has no drop-in support (`systemd.user.services.niri` would
+  # write a whole unit shadowing the package's), so generate the INI ourselves.
+  # See https://github.com/nix-community/home-manager/issues/5401.
+  xdg.configFile."systemd/user/niri.service.d/oom.conf".text = lib.generators.toINI { } {
+    Service = {
+      OOMPolicy = "continue";
+      OOMScoreAdjust = 100;
+    };
+  };
+
   wayland.windowManager.niri = {
     enable = true;
 
