@@ -22,5 +22,5 @@
   systemd.user.startServices = true;
 
   home.username = "jcericson";
-  home.homeDirectory = "/${if pkgs.stdenv.isDarwin then "Users" else "home"}/${config.home.username}";
+  home.homeDirectory = "/${if pkgs.stdenv.hostPlatform.isDarwin then "Users" else "home"}/${config.home.username}";
 }

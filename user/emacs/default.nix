@@ -69,7 +69,7 @@
   home.file.".emacs.d/init.el".source = ./init.el;
 
   services.emacs = {
-    enable = pkgs.stdenv.isLinux;
-    socketActivation.enable = pkgs.stdenv.isLinux;
+    enable = pkgs.stdenv.hostPlatform.isLinux;
+    socketActivation.enable = pkgs.stdenv.hostPlatform.isLinux;
   };
 }

@@ -15,7 +15,7 @@
     };
   };
   dconf = {
-    enable = pkgs.stdenv.isLinux;
+    enable = pkgs.stdenv.hostPlatform.isLinux;
     settings = {
       "org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
