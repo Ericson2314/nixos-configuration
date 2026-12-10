@@ -3,6 +3,6 @@
   "repo": "nixos-hardware",
   "branch": "master",
   "private": false,
-  "rev": "1b418b8f203e49a92f250f8babdd19af1b6f7a7f",
-  "sha256": "1j8pxzyw94lpp7cmvjw63ly55s33k59s2270d5306g366z94lh6r"
+  "rev": "1a1580fdca23cb28a98e75784529a189542ab01e",
+  "sha256": "0svnylacdwrwyb99r4majz6g1prdlk1glq6njy2r34rz5sx56lg7"
 }

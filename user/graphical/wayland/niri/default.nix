@@ -7,16 +7,6 @@
 }:
 
 let
-  # `wayland.windowManager.niri` isn't in home manager 26.05 yet, so fetch just
-  # that one module from master for now. It only needs `lib.hm.generators.toKDL`
-  # and `lib.hm.assertions.assertPlatform`, both of which 26.05 already has.
-  #
-  # Delete this once we're on a home manager release that ships the module.
-  niri-module = builtins.fetchurl {
-    url = "https://raw.githubusercontent.com/nix-community/home-manager/f404edbfa4117810c96b97048299242fc50e5362/modules/services/window-managers/niri.nix";
-    sha256 = "1p9b5cq4xbsi16m1iah0v4a8q2zyqybfkd3rfh1h8bqi376mhgkc";
-  };
-
   # `Mod` focuses, `Mod+Shift` moves the column/window, `Mod+Ctrl` acts on
   # monitors. Upstream has `Shift` and `Ctrl` the other way around.
   arrows = {
@@ -57,10 +47,6 @@ let
 in
 
 {
-  imports = [
-    niri-module
-  ];
-
   # `niri.service` comes from the niri package, so tweak it with a drop-in
   # rather than redefining it. With the default `OOMPolicy=stop`, the OOM killer
   # taking out any one process in the unit (e.g. Xwayland) makes systemd stop

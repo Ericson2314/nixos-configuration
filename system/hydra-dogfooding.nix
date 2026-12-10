@@ -18,51 +18,25 @@ let
       hash = l.narHash;
     };
 
-  # Hydra builds against its own pinned Nix (2.35-maintenance), not the
-  # master Nix that `nix-dogfooding.nix` puts on the system.
-  nixSrc = lockedSrc "nix";
-
-  # Mirrors `mkNixDependencies` in hydra's flake.nix, including its
-  # boost patch workaround.
-  nixDependencies = lib.makeScope pkgs.newScope (
-    scope:
-    let
-      super = import (nixSrc + "/packaging/dependencies.nix") {
-        inherit pkgs;
-        inherit (pkgs) stdenv;
-        inputs = { };
-      } scope;
-    in
-    super
-    // {
-      boost = super.boost.overrideAttrs (_: {
-        patches = pkgs.boost.patches;
-      });
-    }
-  );
-
-  nixComponents = lib.makeScope nixDependencies.newScope (
-    import (nixSrc + "/packaging/components.nix") {
-      officialRelease = true;
-      inherit lib pkgs;
-      src = nixSrc;
-      maintainers = [ ];
-    }
-  );
-
-  craneLib = import (lockedSrc "crane") { inherit pkgs; };
-
   version = lib.strings.trim (builtins.readFile (hydraSrc + "/version.txt"));
 
-  # Mirrors `mkHydraComponents` in hydra's flake.nix.
-  hydraComponents = lib.makeScope nixDependencies.newScope (
-    import (hydraSrc + "/packaging/components.nix") {
-      inherit version craneLib nixComponents;
+  # Hydra's own `packaging/scopes.nix` (the same thing its flake uses) builds
+  # the Nix and hydra scopes. Hydra builds against its own pinned Nix
+  # (`2.36-maintenance`, per its lockfile), not the master Nix that
+  # `nix-dogfooding.nix` puts on the system.
+  inherit
+    ((import (hydraSrc + "/packaging/scopes.nix") {
+      inherit lib version;
       releaseVersion = "${version}.dogfood";
+      # Stands in for the `crane` flake input, which is all `mkLib` needs.
+      crane.mkLib = pkgs: import (lockedSrc "crane") { inherit pkgs; };
+      nix-src = lockedSrc "nix";
       nix-eval-jobs-src = lockedSrc "nix-eval-jobs";
       rawSrc = hydraSrc;
-    }
-  );
+    }).packageSetsFor { inherit pkgs; }
+    )
+    hydraComponents
+    ;
 
   # The modules look their packages up per system, as a flake would.
   hydraModules = import (hydraSrc + "/nixos-modules") {

@@ -1,8 +1,8 @@
 {
   "owner": "nixos",
   "repo": "hydra",
-  "branch": "master",
+  "branch": "nix-2.36",
   "private": false,
-  "rev": "c22e26f19ea6e953c1a1bcca709051a02f8fcb84",
-  "sha256": "103frhd6qbrlqn61bd5wmhmpgb7yhb946rm0vswdrpqr5firjhvm"
+  "rev": "ae880150de09d0890ece1c01693936cf0d590361",
+  "sha256": "1b8dzd5c49za5799fsk54529ajzwc2llw69g46w5wj446plqizfm"
 }
