@@ -35,7 +35,6 @@
   # The luk partitions isn't autodetected
   boot.initrd.luks.devices."luksroot" = {
     device = "/dev/disk/by-partuuid/86b51f08-155e-43c3-91c8-c18b63e3d983";
-    preLVM = true;
     allowDiscards = true;
   };
 
