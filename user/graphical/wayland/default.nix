@@ -22,6 +22,22 @@
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
     ];
+    # This file shadows the `niri-portals.conf` that niri ships, so it must
+    # repeat niri's settings as well as add ours.
+    config.niri = {
+      # Stock: copied verbatim from niri's `niri-portals.conf`.
+      default = [
+        "gnome"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.Access" = [ "gtk" ];
+      "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
+      "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+
+      # Ours: the gnome portal delegates FileChooser to Nautilus, which we
+      # don't have, so file dialogs fail. Use gtk's instead.
+      "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+    };
   };
 
   xdg.configFile."sirula/config.toml".source = (pkgs.formats.toml { }).generate "sirula-config" {
