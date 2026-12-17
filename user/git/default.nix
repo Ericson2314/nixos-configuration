@@ -7,10 +7,15 @@
   ];
 
   # TODO multiple "insteadOf"
-  programs.git.settings.user.name = "John Ericson";
+  programs.git.settings = {
+    user.name = "John Ericson";
 
-  # Need to override on work machines
-  programs.git.settings.user.email = lib.mkDefault "git@JohnEricson.me";
+    # Need to override on work machines
+    user.email = lib.mkDefault "git@JohnEricson.me";
+
+    # :)
+    init.defaultBranch = "main";
+  };
 
   programs.git.iniContent = {
     "push" = {
